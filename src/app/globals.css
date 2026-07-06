@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #03110c;
+  --foreground: #f5f5f4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-green-900 text-stone-100 antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 100% -10%, rgba(212, 175, 55, 0.08), transparent 50%),
+      radial-gradient(50rem 50rem at -10% 20%, rgba(46, 110, 82, 0.25), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brand-gold/30 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/10 bg-brand-green-800/60 backdrop-blur-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold-gradient text-brand-green-900 shadow-gold hover:brightness-110 hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn border border-brand-gold/40 bg-transparent text-brand-gold hover:bg-brand-gold/10;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/5 text-white hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-white sm:text-4xl;
+  }
+
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-brand-green-900/60 px-4 py-3 text-white placeholder:text-stone-400 transition focus:border-brand-gold/50 focus:outline-none focus:ring-2 focus:ring-brand-gold/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-stone-300;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-white/5;
+  }
+
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    content: "";
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #051c14;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e6e52;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
